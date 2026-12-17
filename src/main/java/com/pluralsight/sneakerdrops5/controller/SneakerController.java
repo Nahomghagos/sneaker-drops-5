@@ -31,8 +31,7 @@ public class SneakerController {
     @GetMapping("/{id}")
     public Sneaker getById(@PathVariable int id) {
         // An id of zero or less can never exist: the client sent a wrong request, so 400 and not 404.
-        if (id <= 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The id must be 1 or more, not " + id);
+        if (id <= 0) {throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The id must be 1 or more, not " + id);
         }
 
         Sneaker sneaker = sneakerService.getById(id);
